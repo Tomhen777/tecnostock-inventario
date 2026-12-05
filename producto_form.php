@@ -9,7 +9,7 @@ $esEdicion = $id > 0;
 $errores = [];
 $exito = '';
 
-// Valores por defecto
+
 $producto = [
     'codigo'       => '',
     'nombre'       => '',
@@ -21,7 +21,7 @@ $producto = [
     'estado'       => 1
 ];
 
-// Cargar categorías activas (o todas si estamos editando para no perder la actual)
+
 $categorias = $pdo->query("SELECT id_categoria, nombre, estado FROM categorias ORDER BY nombre ASC")->fetchAll();
 
 if ($esEdicion) {
@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $producto['stock_minimo'] = trim($_POST['stock_minimo'] ?? '');
     $producto['id_categoria'] = (int)($_POST['id_categoria'] ?? 0);
 
-    // Validaciones en el servidor (PHP)
+    
     if ($producto['codigo'] === '') {
         $errores[] = 'El código del producto es obligatorio.';
     }
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores[] = 'El stock mínimo debe ser un número entero mayor o igual a 0.';
     }
 
-    // Regla de negocio: El código de producto no puede repetirse
+    
     if ($producto['codigo'] !== '') {
         $stmtDup = $pdo->prepare("SELECT id_producto FROM productos WHERE codigo = :codigo AND id_producto != :id LIMIT 1");
         $stmtDup->execute([
@@ -115,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':id_categoria' => $producto['id_categoria']
                 ]);
                 $exito = 'Producto registrado correctamente.';
-                // Limpiar formulario tras crear
+                
                 $producto = [
                     'codigo'       => '',
                     'nombre'       => '',
