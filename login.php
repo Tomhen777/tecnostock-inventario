@@ -2,7 +2,7 @@
 session_start();
 require_once __DIR__ . '/config/db.php';
 
-// Si ya inició sesión, redirigir al panel principal
+
 if (!empty($_SESSION['id_usuario'])) {
     header('Location: index.php');
     exit;
