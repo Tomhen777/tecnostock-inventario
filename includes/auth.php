@@ -1,7 +1,5 @@
 <?php
-/**
- * Protección de rutas: verifica que el usuario tenga una sesión activa.
- */
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
