@@ -6,7 +6,7 @@ $pdo = getDBConnection();
 $mensaje = '';
 $tipoMensaje = 'success';
 
-// Cambio de estado (desactivar / reactivar) - Nunca se elimina físicamente
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion'], $_POST['id_producto'])) {
     $idProducto = (int)$_POST['id_producto'];
     $accion = $_POST['accion'];
@@ -21,15 +21,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion'], $_POST['id_
     }
 }
 
-// Filtros de búsqueda
+
 $busqueda = trim($_GET['q'] ?? '');
 $idCategoria = (int)($_GET['categoria'] ?? 0);
-$estadoFiltro = $_GET['estado'] ?? '1'; // Por defecto muestra activos
+$estadoFiltro = $_GET['estado'] ?? '1'; 
 
-// Cargar categorías para el filtro
+/
 $categorias = $pdo->query("SELECT id_categoria, nombre FROM categorias ORDER BY nombre ASC")->fetchAll();
 
-// Construir consulta dinámica segura con PDO
+
 $sql = "
     SELECT p.*, c.nombre AS nombre_categoria
     FROM productos p
