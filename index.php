@@ -4,12 +4,12 @@ require_once __DIR__ . '/config/db.php';
 
 $pdo = getDBConnection();
 
-// Indicadores generales
+
 $totalProductosActivos = (int)$pdo->query("SELECT COUNT(*) FROM productos WHERE estado = 1")->fetchColumn();
 $totalCategoriasActivas = (int)$pdo->query("SELECT COUNT(*) FROM categorias WHERE estado = 1")->fetchColumn();
 $totalMovimientos = (int)$pdo->query("SELECT COUNT(*) FROM movimientos")->fetchColumn();
 
-// Productos activos con stock bajo (stock_actual < stock_minimo)
+
 $stmtStockBajo = $pdo->query("
     SELECT p.id_producto, p.codigo, p.nombre, p.stock_actual, p.stock_minimo, c.nombre AS categoria
     FROM productos p
@@ -19,7 +19,7 @@ $stmtStockBajo = $pdo->query("
 ");
 $productosStockBajo = $stmtStockBajo->fetchAll();
 
-// Últimos 5 movimientos
+
 $stmtUltimosMov = $pdo->query("
     SELECT m.fecha_hora, m.tipo, m.cantidad, m.observacion,
            p.codigo, p.nombre AS producto,
