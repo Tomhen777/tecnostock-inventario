@@ -1,17 +1,9 @@
--- ============================================================
--- Base de datos: tecnostock_db
--- Caso 1: Sistema de inventario para TecnoStock
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS tecnostock_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE tecnostock_db;
 
--- ------------------------------------------------------------
--- Tabla: usuarios
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS usuarios (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
@@ -21,9 +13,6 @@ CREATE TABLE IF NOT EXISTS usuarios (
     fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Tabla: categorias
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS categorias (
     id_categoria INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(80) NOT NULL UNIQUE,
@@ -31,9 +20,6 @@ CREATE TABLE IF NOT EXISTS categorias (
     estado TINYINT(1) NOT NULL DEFAULT 1 COMMENT '1 = Activa, 0 = Inactiva'
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Tabla: productos
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS productos (
     id_producto INT AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(40) NOT NULL UNIQUE,
@@ -53,9 +39,6 @@ CREATE TABLE IF NOT EXISTS productos (
     CONSTRAINT chk_stock_minimo_no_negativo CHECK (stock_minimo >= 0)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Tabla: movimientos
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS movimientos (
     id_movimiento INT AUTO_INCREMENT PRIMARY KEY,
     fecha_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -75,24 +58,17 @@ CREATE TABLE IF NOT EXISTS movimientos (
     CONSTRAINT chk_cantidad_positiva CHECK (cantidad > 0)
 ) ENGINE=InnoDB;
 
--- ============================================================
--- Datos iniciales de prueba (Seed)
--- ============================================================
-
--- Usuario administrador por defecto
--- Correo: admin@tecnostock.cl
--- Clave:  password
 INSERT INTO usuarios (nombre, correo, clave, estado) VALUES
 ('Encargado TecnoStock', 'admin@tecnostock.cl', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1);
 
--- Categorías iniciales
+
 INSERT INTO categorias (nombre, descripcion, estado) VALUES
 ('Cables y Adaptadores', 'Cables USB-C, HDMI, cargadores y adaptadores de video', 1),
 ('Audio y Audífonos', 'Audífonos inalámbricos, parlantes Bluetooth y micrófonos', 1),
 ('Periféricos', 'Teclados, mouse, soportes para laptop y webcams', 1),
 ('Almacenamiento', 'Pendrives, tarjetas microSD y discos externos', 1);
 
--- Productos iniciales (incluye productos con stock normal y stock bajo para pruebas)
+
 INSERT INTO productos (codigo, nombre, descripcion, precio, stock_actual, stock_minimo, estado, id_categoria) VALUES
 ('TEC-001', 'Cable USB-C a USB-C 2m', 'Cable trenzado de carga rápida 100W', 8990.00, 25, 10, 1, 1),
 ('TEC-002', 'Adaptador HDMI a USB-C', 'Adaptador 4K 60Hz compatible con laptops y tablets', 14990.00, 4, 8, 1, 1),
@@ -101,7 +77,7 @@ INSERT INTO productos (codigo, nombre, descripcion, precio, stock_actual, stock_
 ('TEC-005', 'Pendrive 64GB USB 3.2', 'Memoria flash metálica de alta velocidad', 9990.00, 30, 10, 1, 4),
 ('TEC-006', 'Cable Micro-USB 1m (Descontinuado)', 'Modelo antiguo reemplazado por USB-C', 3990.00, 0, 5, 0, 1);
 
--- Movimientos iniciales de ejemplo
+
 INSERT INTO movimientos (fecha_hora, tipo, cantidad, observacion, id_producto, id_usuario) VALUES
 (NOW(), 'entrada', 30, 'Stock inicial de apertura', 1, 1),
 (NOW(), 'salida', 5, 'Venta en mostrador', 1, 1),
