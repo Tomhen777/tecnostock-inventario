@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $observacion = trim($_POST['observacion'] ?? '');
     $idUsuario  = (int)$_SESSION['id_usuario'];
 
-    // Validaciones en servidor
+    
     if ($idProducto <= 0) {
         $errores[] = 'Debes seleccionar un producto.';
     }
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $pdo->beginTransaction();
 
-            // Bloqueamos la fila del producto para evitar inconsistencias de stock
+            
             $stmtProd = $pdo->prepare("SELECT id_producto, nombre, stock_actual, estado FROM productos WHERE id_producto = :id FOR UPDATE");
             $stmtProd->execute([':id' => $idProducto]);
             $prod = $stmtProd->fetch();
@@ -48,14 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stockActual = (int)$prod['stock_actual'];
             $nuevoStock  = ($tipo === 'entrada') ? ($stockActual + $cantidad) : ($stockActual - $cantidad);
 
-            // Regla de negocio: Una salida no puede dejar el stock bajo cero
+            
             if ($nuevoStock < 0) {
                 throw new RuntimeException(
                     "Stock insuficiente para \"{$prod['nombre']}\". Stock actual: {$stockActual}, salida solicitada: {$cantidad}."
                 );
             }
 
-            // 1. Insertar movimiento
+            /
             $stmtMov = $pdo->prepare("
                 INSERT INTO movimientos (fecha_hora, tipo, cantidad, observacion, id_producto, id_usuario)
                 VALUES (NOW(), :tipo, :cantidad, :observacion, :id_producto, :id_usuario)
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':id_usuario'  => $idUsuario
             ]);
 
-            // 2. Actualizar stock del producto automáticamente
+            
             $stmtUpd = $pdo->prepare("UPDATE productos SET stock_actual = :nuevo_stock WHERE id_producto = :id");
             $stmtUpd->execute([
                 ':nuevo_stock' => $nuevoStock,
@@ -89,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Productos activos para el selector
+
 $productosActivos = $pdo->query("
     SELECT id_producto, codigo, nombre, stock_actual
     FROM productos
@@ -97,7 +97,7 @@ $productosActivos = $pdo->query("
     ORDER BY nombre ASC
 ")->fetchAll();
 
-// Historial completo de movimientos
+
 $historial = $pdo->query("
     SELECT m.id_movimiento, m.fecha_hora, m.tipo, m.cantidad, m.observacion,
            p.codigo, p.nombre AS producto,
