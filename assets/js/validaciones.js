@@ -1,9 +1,5 @@
-/**
- * Validaciones del lado del cliente para TecnoStock.
- * Complementan (no reemplazan) las validaciones obligatorias en PHP.
- */
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Validación de Login
+   
     const formLogin = document.getElementById('formLogin');
     if (formLogin) {
         formLogin.addEventListener('submit', (e) => {
@@ -16,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Validación de Formulario de Producto
+    
     const formProducto = document.getElementById('formProducto');
     if (formProducto) {
         formProducto.addEventListener('submit', (e) => {
@@ -42,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Validación de Movimientos (Entradas / Salidas)
+    
     const formMovimiento = document.getElementById('formMovimiento');
     if (formMovimiento) {
         formMovimiento.addEventListener('submit', (e) => {
@@ -73,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Validación de Categorías
+    
     const formCategoria = document.getElementById('formCategoria');
     if (formCategoria) {
         formCategoria.addEventListener('submit', (e) => {
